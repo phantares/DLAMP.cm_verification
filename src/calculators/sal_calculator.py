@@ -8,7 +8,7 @@ def calculate_sal(prediction: np.ndarray, target: np.ndarray, threshold: float):
 
     Parameters
     ----------
-    prediction, target : ndarray, shape (H, W)
+    prediction, target : ndarray, shape (T, H, W)
         Nonnegative hydrometeor mixing ratio [kg/kg].
 
     threshold : float
