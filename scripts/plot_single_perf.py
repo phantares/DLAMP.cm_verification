@@ -235,7 +235,10 @@ def main(
             )
             c_std[source][var] = np.where(
                 sample_c[source][var] > 0,
-                square[source][var] / sample_c[source][var] - c_mean[source][var] ** 2,
+                np.sqrt(
+                    square[source][var] / sample_c[source][var]
+                    - c_mean[source][var] ** 2
+                ),
                 0,
             )
 

@@ -1,5 +1,4 @@
 import numpy as np
-
 from constants import GRAVITY
 
 
@@ -42,16 +41,9 @@ def calculate_water_path(
 
     p_top_to_sfc = p[-1] > p[0]
 
-    if p.ndim == 1:
-        p = p.reshape((-1,) + (1,) * 2)
-        if ndim == 4:
-            p = p[np.newaxis]
-    elif p.shape != q.shape:
-        raise ValueError(
-            f"p shape {p.shape} is incompatible with q shape {q.shape}. "
-            "Provide either a 1-D level vector or a full pressure field "
-            "matching q."
-        )
+    p = p.reshape((-1,) + (1,) * 2)
+    if ndim == 4:
+        p = p[np.newaxis]
 
     p_pa = p * 100.0
     wp = np.trapezoid(q, x=p_pa, axis=-3)
